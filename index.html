@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CER Interactive Builder</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 15px; background: #f4f7f6; color: #333; }
+    .container { max-width: 700px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    h3 { margin-top: 0; color: #005a9c; }
+    .cards-box { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; min-height: 50px; padding: 10px; background: #eef2f5; border-radius: 6px; }
+    .card { background: #007bc7; color: white; padding: 8px 12px; border-radius: 4px; cursor: pointer; user-select: none; font-size: 14px; }
+    .card:hover { background: #005a9c; }
+    .dropzones { display: flex; flex-direction: column; gap: 10px; }
+    .zone { border: 2px dashed #b0bec5; padding: 10px; border-radius: 6px; background: #fafafa; min-height: 40px; }
+    .zone h4 { margin: 0 0 5px 0; color: #455a64; font-size: 14px; }
+    .zone .card { background: #4caf50; margin-top: 5px; }
+    button { background: #2e7d32; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 15px; }
+    button:hover { background: #1b5e20; }
+    #feedback { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h3>Interactive: Build the Argument</h3>
+  <p>Click on a card below to place it into the correct category (Claim, Evidence, or Reasoning).</p>
+  
+  <div id="cardPool" class="cards-box">
+    <div class="card" onclick="moveCard(this, 'claimZone')">High salinity causes the lake water to turn pink.</div>
+    <div class="card" onclick="moveCard(this, 'evidenceZone')">Water with 28% salinity contained pink Halobacterium.</div>
+    <div class="card" onclick="moveCard(this, 'reasoningZone')">Halobacterium thrive in extreme salt and produce pink pigments to trap sunlight for energy.</div>
+  </div>
+
+  <div class="dropzones">
+    <div id="claimZone" class="zone"><h4>1. Claim (The Answer)</h4></div>
+    <div id="evidenceZone" class="zone"><h4>2. Evidence (The Data)</h4></div>
+    <div id="reasoningZone" class="zone"><h4>3. Reasoning (The Biological Why)</h4></div>
+  </div>
+
+  <button onclick="checkAnswer()">Check CER Argument</button>
+  <div id="feedback"></div>
+</div>
+
+<script>
+  function moveCard(card, targetId) {
+    const target = document.getElementById(targetId);
+    if (card.parentElement.id === 'cardPool') {
+      target.appendChild(card);
+    } else {
+      document.getElementById('cardPool').appendChild(card);
+    }
+  }
+
+  function checkAnswer() {
+    const claim = document.getElementById('claimZone').children[1];
+    const evidence = document.getElementById('evidenceZone').children[1];
+    const reasoning = document.getElementById('reasoningZone').children[1];
+    const feedback = document.getElementById('feedback');
+
+    if (claim && evidence && reasoning &&
+        claim.innerText.includes("High salinity") &&
+        evidence.innerText.includes("28% salinity") &&
+        reasoning.innerText.includes("Halobacterium thrive")) {
+      feedback.style.color = "green";
+      feedback.innerText = "Correct! You successfully constructed a 3D Scientific Argument.";
+    } else {
+      feedback.style.color = "red";
+      feedback.innerText = "Not quite. Check your placements and try again!";
+    }
+  }
+</script>
+</body>
+</html>
